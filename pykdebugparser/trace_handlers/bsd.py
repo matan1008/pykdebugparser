@@ -6181,7 +6181,7 @@ def handle_posix_spawn(parser, events):
         path = vnodes[3].path
     else:
         stdin, stdout, stderr = None, None, None
-        path = vnodes[0].path
+        path = parser.parse_vnode(events).path
     args = events[0].values
     return BscPosixSpawn(events, args[0], path, args[2], args[3], stdin, stdout, stderr,
                          serialize_result(events[-1]))

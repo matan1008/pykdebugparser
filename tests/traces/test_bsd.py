@@ -449,6 +449,9 @@ def test_wait4(traces_parser):
      'oslog_coproc_reg(0x16b000000, 0x16b000100, 32)'),
     ('BSC_oslog_coproc', (0x16b000000, 64, 1, 0x16b000100), (0, 0, 0, 0),
      'oslog_coproc(0x16b000000, 64, 1, 0x16b000100)'),
+    # No VFS_LOOKUP inside the call: it failed before the lookup, or the lookup events were lost.
+    ('BSC_posix_spawn', (0x16b000000, 0x16b000100, 0, 0), (2, 0, 0, 0),
+     'posix_spawn(0x16b000000, "", 0x0, 0x0), errno: ENOENT(2)'),
 ])
 def test_syscall_args(traces_parser, name, args, end, expected):
     eventid = next(code for code, trace_name in traces_parser.trace_codes.items() if trace_name == name)
