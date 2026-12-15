@@ -3,7 +3,6 @@ import enum
 import errno
 from dataclasses import dataclass
 from functools import partial
-from signal import Signals
 import socket
 from typing import List
 
@@ -3118,13 +3117,13 @@ class BscGetegid:
 @dataclass
 class BscSigaction:
     ktraces: List
-    sig: Signals
+    sig: int
     act: int
     oact: int
     result: str
 
     def __str__(self):
-        rep = f'sigaction({self.sig.name}, {hex(self.act)}, {hex(self.oact)})'
+        rep = f'sigaction({signal_name(self.sig)}, {hex(self.act)}, {hex(self.oact)})'
         if self.result:
             rep += f', {self.result}'
         return rep
@@ -5586,7 +5585,7 @@ def handle_getegid(parser, events):
 
 def handle_sigaction(parser, events):
     args = events[0].values
-    return BscSigaction(events, Signals(args[0]), args[1], args[2], serialize_result(events[-1]))
+    return BscSigaction(events, args[0], args[1], args[2], serialize_result(events[-1]))
 
 
 def handle_getgid(parser, events):
